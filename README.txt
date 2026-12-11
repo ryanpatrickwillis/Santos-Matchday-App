@@ -24,3 +24,13 @@ IMPORTANT
 - The PWA must be hosted on HTTPS for service-worker/offline and home-screen installation.
 - iOS may pause background JavaScript while the app is not visible. The match clock
   recalculates from wall-clock timestamps when you return, so it catches up accurately.
+
+
+VERSION 2 UI UPDATES
+- Live playing-time totals are visible on the match screen.
+- Santos goal entry uses large tap buttons for the four current outfielders,
+  plus Own Goal; assists use the same four buttons plus None.
+- End Period button supports half-time/full-time or Q1/half-time/Q3/full-time.
+- Match date and kick-off time can be entered before starting.
+- Opponent name is shown in the live scoreboard.
+- Increased live screen spacing and touch target sizes.
