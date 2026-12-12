@@ -1,4 +1,4 @@
-MICKLEOVER FC SANTOS — MATCHDAY MANAGER v15
+MICKLEOVER FC SANTOS — MATCHDAY MANAGER v19
 
 Visual update:
 - Red and black colour scheme across matchday, squad, history, controls and full-time graphic.
@@ -55,3 +55,19 @@ VERSION 18 – MATCH GRAPHIC LAYOUT UPDATE
 - Player contributions remain dynamically sized for every scorer and assister, including own-goal summary.
 - Saved match-history graphics and rebuild-from-history functionality retained.
 - Existing match controls, substitutions, squad, clock, history deletion and CSV export retained.
+
+
+VERSION 19 – EA FC STYLE MATCH GRAPHIC
+- New full-time graphic: red/black kit stripes, gold piping, angled score panel, gold Player of the Match card and ranked contribution rows.
+- Club badge is drawn in the header. Headline font is Anton (anton.ttf, SIL Open Font Licence, see anton-licence.txt).
+- Every scorer and assister is shown; tested with 11 players. Image height grows with the list.
+- History now stores a smaller preview image, and removes the oldest previews if browser storage fills up.
+- Use REBUILD GRAPHIC in History to apply the new design to past matches.
+- Cache bumped to santos-matchday-v19. Upload ALL files, including anton.ttf, to the repository root.
+
+
+VERSION 20
+- Removed goals and assists from the Player of the Match card. Cache bumped to santos-matchday-v20.
+
+VERSION 21
+- Removed the shield from the Player of the Match card. Cache bumped to santos-matchday-v21.
