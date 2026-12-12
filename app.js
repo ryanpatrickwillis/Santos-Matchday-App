@@ -44,7 +44,48 @@ document.addEventListener('visibilitychange',()=>{if(m?.running){flushClock();re
 function addEvent(e){m.events.push({...e,time:m.totalElapsed,period:m.period});renderLive()}
 function goalModal(forUs){if(forUs){const fielders=[...m.active.filter(id=>id!==goalkeeperId()),goalkeeperId()];const buttons=fielders.map(id=>`<button class="player" data-scorer="${id}">${esc(pname(id))}</button>`).join('');showModal('SANTOS GOAL',`<p class="tiny">Tap the scorer, or choose own goal.</p><div class="players"><button class="player" data-scorer="OWN">OWN GOAL</button>${buttons}</div><div id="assist-step" class="hidden" style="margin-top:18px"><div class="title">WHO PROVIDED THE ASSIST?</div><p class="tiny">Tap a player or None.</p><div class="players">${fielders.map(id=>`<button class="player" data-assist="${id}">${esc(pname(id))}</button>`).join('')}<button class="player" data-assist="NONE">NONE</button></div></div>`);$('modal-body').querySelectorAll('[data-scorer]').forEach(b=>b.onclick=()=>{modalAction={scorer:b.dataset.scorer,ownGoal:b.dataset.scorer==='OWN'};$('assist-step').classList.remove('hidden');$('modal-body').querySelectorAll('[data-scorer]').forEach(x=>x.disabled=true)});$('modal-body').querySelectorAll('[data-assist]').forEach(b=>b.onclick=()=>{if(!modalAction)return;let assister=b.dataset.assist==='NONE'?null:b.dataset.assist;m.score++;addEvent({type:'for',scorer:modalAction.ownGoal?null:modalAction.scorer,assister,ownGoal:modalAction.ownGoal,label:modalAction.ownGoal?'SANTOS GOAL – OPPOSITION OWN GOAL':'SANTOS GOAL – '+pname(modalAction.scorer),detail:assister?'Assist: '+pname(assister):'No assist'});modalAction=null;closeModal()})}else{showModal('OPPOSITION GOAL',`<p class="tiny">Record an opposition goal, or a Santos own goal conceded.</p><label class="tiny">OPPOSITION SCORER (OPTIONAL)</label><input id="opp-scorer" class="field" placeholder="Opponent player name"><button id="opp-goal-confirm" class="btn red full">CONFIRM OPPOSITION GOAL</button><button id="santos-og-confirm" class="btn full" style="margin-top:8px">SANTOS OWN GOAL CONCEDED</button>`);$('opp-goal-confirm').onclick=()=>{let scorer=$('opp-scorer').value.trim();m.against++;addEvent({type:'against',label:'OPPOSITION GOAL'+(scorer?' – '+scorer:''),detail:'Opponent scorer recorded'});closeModal()};$('santos-og-confirm').onclick=()=>{m.against++;addEvent({type:'against',label:'OPPOSITION GOAL – SANTOS OWN GOAL',detail:'Own goal conceded'});closeModal()}}}
 $('goal-for').onclick=()=>goalModal(true);$('goal-against').onclick=()=>goalModal(false);
-$('subs').onclick=()=>{let off=null,on=null;const draw=()=>{showModal('SUBSTITUTIONS',`<p class="tiny">Tap a player coming OFF, then a player coming ON.</p><b>COMING OFF</b><div class="players" style="margin:8px 0 15px">${m.active.filter(id=>id!==goalkeeperId()).map(id=>`<button class="player ${off===id?'sel':''}" data-off="${id}">${esc(pname(id))}</button>`).join('')}</div><b>COMING ON</b><div class="players" style="margin:8px 0 15px">${data.roster.filter(p=>!p.gk&&!m.active.includes(p.id)).map(p=>`<button class="player ${on===p.id?'sel':''}" data-on="${p.id}">${esc(p.name)}</button>`).join('')||'<span class="tiny">No available substitutes.</span>'}</div><button id="confirm-sub" class="btn primary full" ${!off||!on?'disabled':''}>CONFIRM SUBSTITUTION</button>`);$('modal-body').querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>{off=b.dataset.off;draw()});$('modal-body').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{on=b.dataset.on;draw()});$('confirm-sub').onclick=()=>{if(!off||!on)return;let old=[...m.active];m.active=m.active.map(id=>id===off?on:id);addEvent({type:'sub',label:`SUBSTITUTION: ${pname(off)} OFF, ${pname(on)} ON`,detail:'Substitution',before:old,after:[...m.active]});closeModal()}};draw()};
+$('subs').onclick=()=>{
+  let count=1,offs=[],ons=[];
+  const draw=()=>{
+    const activeOutfield=m.active.filter(id=>id!==goalkeeperId());
+    const bench=data.roster.filter(p=>!p.gk&&!m.active.includes(p.id));
+    const valid=offs.length===count&&ons.length===count;
+    showModal('SUBSTITUTIONS',`
+      <p class="tiny">Choose a single or double change. Select the player(s) coming OFF, then the same number coming ON.</p>
+      <div class="twocol" style="margin:10px 0 16px">
+        <button class="btn ${count===1?'primary':''}" id="sub-single">SINGLE SUB</button>
+        <button class="btn ${count===2?'primary':''}" id="sub-double" ${activeOutfield.length<2||bench.length<2?'disabled':''}>DOUBLE SUB</button>
+      </div>
+      <b>COMING OFF (${offs.length}/${count})</b>
+      <div class="players" style="margin:8px 0 15px">${activeOutfield.map(id=>`<button class="player ${offs.includes(id)?'sel':''}" data-off="${id}">${esc(pname(id))}</button>`).join('')}</div>
+      <b>COMING ON (${ons.length}/${count})</b>
+      <div class="players" style="margin:8px 0 15px">${bench.map(p=>`<button class="player ${ons.includes(p.id)?'sel':''}" data-on="${p.id}">${esc(p.name)}</button>`).join('')||'<span class="tiny">No available substitutes.</span>'}</div>
+      <button id="confirm-sub" class="btn primary full" ${!valid?'disabled':''}>CONFIRM ${count===2?'DOUBLE':'SINGLE'} SUBSTITUTION</button>`);
+    $('sub-single').onclick=()=>{count=1;offs=[];ons=[];draw()};
+    $('sub-double').onclick=()=>{count=2;offs=[];ons=[];draw()};
+    $('modal-body').querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.off;
+      offs=offs.includes(id)?offs.filter(x=>x!==id):offs.length<count?[...offs,id]:offs;
+      draw();
+    });
+    $('modal-body').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.on;
+      ons=ons.includes(id)?ons.filter(x=>x!==id):ons.length<count?[...ons,id]:ons;
+      draw();
+    });
+    $('confirm-sub').onclick=()=>{
+      if(offs.length!==count||ons.length!==count||new Set(offs).size!==count||new Set(ons).size!==count)return;
+      const before=[...m.active];
+      const after=m.active.map(id=>{const i=offs.indexOf(id);return i<0?id:ons[i]});
+      if(after.length!==5||new Set(after).size!==5)return alert('Invalid substitution selection. Please try again.');
+      m.active=after;
+      const pairs=offs.map((id,i)=>`${pname(id)} OFF, ${pname(ons[i])} ON`);
+      addEvent({type:'sub',count,label:`${count===2?'DOUBLE':'SINGLE'} SUBSTITUTION: ${pairs.join(' • ')}`,detail:pairs.join(' | '),before,after:[...after],changes:offs.map((id,i)=>({off:id,on:ons[i]}))});
+      closeModal();
+    };
+  };
+  draw();
+};
 $('undo').onclick=()=>{if(!m.events.length)return;let e=m.events.pop();if(e.type==='for')m.score=Math.max(0,m.score-1);if(e.type==='against')m.against=Math.max(0,m.against-1);if(e.type==='sub')m.active=e.before;renderLive()};
 $('complete').onclick=()=>{if(!m||m.status==='completed')return;try{m.potm=$('potm').value||data.roster[0]?.id||null;m.status='completed';m.running=false;clearInterval(interval);interval=null;data.history.unshift(JSON.parse(JSON.stringify(m)));save();renderHistory();$('live').classList.add('hidden');$('postmatch').classList.remove('hidden');$('final-score').textContent=m.score+' – '+m.against;$('final-opponent').textContent='vs '+m.opponent+' • '+m.date;$('final-potm').textContent=pname(m.potm);try{drawPoster()}catch(err){console.error('Poster render failed',err);drawPosterFallback()} }catch(err){console.error('Complete match failed',err);alert('The match was saved if possible, but the summary screen failed. Your match is still in History. Please reload the app.')}};
 function drawPoster(){
