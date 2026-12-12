@@ -45,7 +45,7 @@ function addEvent(e){m.events.push({...e,time:m.totalElapsed,period:m.period});r
 function goalModal(forUs){if(forUs){const fielders=[...m.active.filter(id=>id!==goalkeeperId()),goalkeeperId()];const buttons=fielders.map(id=>`<button class="player" data-scorer="${id}">${esc(pname(id))}</button>`).join('');showModal('SANTOS GOAL',`<p class="tiny">Tap the scorer, or choose own goal.</p><div class="players"><button class="player" data-scorer="OWN">OWN GOAL</button>${buttons}</div><div id="assist-step" class="hidden" style="margin-top:18px"><div class="title">WHO PROVIDED THE ASSIST?</div><p class="tiny">Tap a player or None.</p><div class="players">${fielders.map(id=>`<button class="player" data-assist="${id}">${esc(pname(id))}</button>`).join('')}<button class="player" data-assist="NONE">NONE</button></div></div>`);$('modal-body').querySelectorAll('[data-scorer]').forEach(b=>b.onclick=()=>{modalAction={scorer:b.dataset.scorer,ownGoal:b.dataset.scorer==='OWN'};$('assist-step').classList.remove('hidden');$('modal-body').querySelectorAll('[data-scorer]').forEach(x=>x.disabled=true)});$('modal-body').querySelectorAll('[data-assist]').forEach(b=>b.onclick=()=>{if(!modalAction)return;let assister=b.dataset.assist==='NONE'?null:b.dataset.assist;m.score++;addEvent({type:'for',scorer:modalAction.ownGoal?null:modalAction.scorer,assister,ownGoal:modalAction.ownGoal,label:modalAction.ownGoal?'SANTOS GOAL – OPPOSITION OWN GOAL':'SANTOS GOAL – '+pname(modalAction.scorer),detail:assister?'Assist: '+pname(assister):'No assist'});modalAction=null;closeModal()})}else{showModal('OPPOSITION GOAL',`<p class="tiny">Record an opposition goal, or a Santos own goal conceded.</p><label class="tiny">OPPOSITION SCORER (OPTIONAL)</label><input id="opp-scorer" class="field" placeholder="Opponent player name"><button id="opp-goal-confirm" class="btn red full">CONFIRM OPPOSITION GOAL</button><button id="santos-og-confirm" class="btn full" style="margin-top:8px">SANTOS OWN GOAL CONCEDED</button>`);$('opp-goal-confirm').onclick=()=>{let scorer=$('opp-scorer').value.trim();m.against++;addEvent({type:'against',label:'OPPOSITION GOAL'+(scorer?' – '+scorer:''),detail:'Opponent scorer recorded'});closeModal()};$('santos-og-confirm').onclick=()=>{m.against++;addEvent({type:'against',label:'OPPOSITION GOAL – SANTOS OWN GOAL',detail:'Own goal conceded'});closeModal()}}}
 $('goal-for').onclick=()=>goalModal(true);$('goal-against').onclick=()=>goalModal(false);
 $('subs').onclick=()=>{
-  let count=1,offs=[],ons=[];
+  let count=2,offs=[],ons=[];
   const draw=()=>{
     const activeOutfield=m.active.filter(id=>id!==goalkeeperId());
     const bench=data.roster.filter(p=>!p.gk&&!m.active.includes(p.id));
@@ -100,10 +100,10 @@ function drawPoster(){
   const line=(x1,y1,x2,y2,color,width=3)=>{x.strokeStyle=color;x.lineWidth=width;x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke()};
   const fit=(text,max,font)=>{x.font=font;let t=String(text||'');while(t.length>3&&x.measureText(t).width>max)t=t.slice(0,-1);return t.length<String(text||'').length?t.slice(0,-1)+'…':t};
   // Premium night-match canvas with a subtle technical grid and diagonal motion graphics.
-  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#11151d');bg.addColorStop(.52,'#080a10');bg.addColorStop(1,'#151923');
+  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#111116');bg.addColorStop(.52,'#08080c');bg.addColorStop(1,'#17171d');
   x.fillStyle=bg;x.fillRect(0,0,W,H);
   x.save();x.globalAlpha=.12;
-  for(let i=-900;i<1500;i+=150){x.fillStyle=i%300?'#e8bd58':'#54d7e8';x.beginPath();x.moveTo(i,0);x.lineTo(i+75,0);x.lineTo(i+850,H);x.lineTo(i+775,H);x.closePath();x.fill()}
+  for(let i=-900;i<1500;i+=150){x.fillStyle=i%300?'#e43d48':'#ff737b';x.beginPath();x.moveTo(i,0);x.lineTo(i+75,0);x.lineTo(i+850,H);x.lineTo(i+775,H);x.closePath();x.fill()}
   x.restore();
   // Faint full-pitch geometry behind the data.
   x.save();x.globalAlpha=.16;x.strokeStyle='#b9d0c4';x.lineWidth=4;
@@ -114,20 +114,20 @@ function drawPoster(){
   x.restore();
   // Header identity plate.
   rr(x,38,34,W-76,270,26,'rgba(13,16,23,.96)','#5b6473');
-  x.fillStyle='#e8bd58';x.fillRect(38,34,12,270);
-  x.textAlign='left';x.fillStyle='#e8bd58';x.font='900 30px Arial';x.fillText('MICKLEOVER FC  /  JUNIORS',315,92);
+  x.fillStyle='#e43d48';x.fillRect(38,34,12,270);
+  x.textAlign='left';x.fillStyle='#e43d48';x.font='900 30px Arial';x.fillText('MICKLEOVER FC  /  JUNIORS',315,92);
   x.fillStyle='#fff';x.font='1000 94px Arial';x.fillText('SANTOS',315,190);
-  x.fillStyle='#54d7e8';x.font='900 25px Arial';x.fillText('MATCHDAY  •  FULL TIME',318,242);
+  x.fillStyle='#ff737b';x.font='900 25px Arial';x.fillText('MATCHDAY  •  FULL TIME',318,242);
   x.textAlign='right';x.fillStyle='#aeb5c1';x.font='700 24px Arial';x.fillText((m.date||'')+(m.kickoff?'  /  KO '+m.kickoff:''),1000,278);
   // Result panel: oversized EA-style score treatment.
-  rr(x,72,350,936,365,28,'rgba(9,12,18,.96)','#a98b4c');
-  x.fillStyle='#e8bd58';x.fillRect(72,350,936,9);
+  rr(x,72,350,936,365,28,'rgba(9,12,18,.96)','#84313a');
+  x.fillStyle='#e43d48';x.fillRect(72,350,936,9);
   x.textAlign='center';x.fillStyle='#fff';x.font='1000 48px Arial';x.fillText('MICKLEOVER FC SANTOS',300,455);
-  x.fillStyle='#b9c1cc';x.font='800 26px Arial';x.fillText('VS  '+String(m.opponent||'OPPOSITION').toUpperCase().slice(0,22),780,455);
-  x.fillStyle='#e8bd58';x.font='1000 190px Arial';x.fillText(String(m.score)+'  :  '+String(m.against),540,635);
+  x.fillStyle='#b9b9c2';x.font='800 26px Arial';x.fillText('VS  '+String(m.opponent||'OPPOSITION').toUpperCase().slice(0,22),780,455);
+  x.fillStyle='#e43d48';x.font='1000 190px Arial';x.fillText(String(m.score)+'  :  '+String(m.against),540,635);
   // Result accent and competition-style metadata.
   rr(x,300,665,480,30,15,'#222a36',null);
-  rr(x,300,665,Math.max(24,480*(Number(m.score)>=Number(m.against)?0.72:0.28)),30,15,'#54d7e8',null);
+  rr(x,300,665,Math.max(24,480*(Number(m.score)>=Number(m.against)?0.72:0.28)),30,15,'#ff737b',null);
   // Contributions section.
   const goals=m.events.filter(e=>e.type==='for'),stats=new Map();
   goals.forEach(e=>{
@@ -137,29 +137,29 @@ function drawPoster(){
   const entries=[...stats.values()].sort((a,b)=>b.goals-a.goals||b.assists-a.assists||a.name.localeCompare(b.name));
   const ownGoals=goals.filter(e=>e.ownGoal).length;
   rr(x,72,755,936,470,26,'rgba(12,15,22,.95)','#46505e');
-  x.textAlign='left';x.fillStyle='#54d7e8';x.font='900 28px Arial';x.fillText('PLAYER CONTRIBUTIONS',112,815);
+  x.textAlign='left';x.fillStyle='#ff737b';x.font='900 28px Arial';x.fillText('PLAYER CONTRIBUTIONS',112,815);
   x.fillStyle='#8792a2';x.font='700 19px Arial';x.textAlign='right';x.fillText('GOALS  /  ASSISTS',968,815);
   if(!entries.length&&!ownGoals){x.textAlign='left';x.fillStyle='#fff';x.font='700 31px Arial';x.fillText('No Santos goals recorded',112,910)}
   entries.slice(0,5).forEach((v,i)=>{
     const y=875+i*65;
     rr(x,105,y-40,870,54,10,'rgba(255,255,255,.055)','rgba(255,255,255,.12)');
-    x.fillStyle='#e8bd58';x.font='900 22px Arial';x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),137,y-5);
+    x.fillStyle='#e43d48';x.font='900 22px Arial';x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),137,y-5);
     x.textAlign='left';x.fillStyle='#fff';x.font='900 29px Arial';x.fillText(fit(v.name,410,'900 29px Arial'),175,y-5);
     let gx=640;
-    if(v.goals){rr(x,gx,y-29,145,34,8,'#e8bd58',null);x.fillStyle='#11151d';x.font='900 20px Arial';x.textAlign='center';x.fillText('⚽  '+v.goals+' GOAL'+(v.goals===1?'':'S'),gx+72,y-6);gx+=158}
-    if(v.assists){rr(x,gx,y-29,165,34,8,'#24414a',null);x.fillStyle='#75e4ef';x.font='900 19px Arial';x.textAlign='center';x.fillText('✦  '+v.assists+' ASSIST'+(v.assists===1?'':'S'),gx+82,y-6)}
+    if(v.goals){rr(x,gx,y-29,145,34,8,'#e43d48',null);x.fillStyle='#111116';x.font='900 20px Arial';x.textAlign='center';x.fillText('⚽  '+v.goals+' GOAL'+(v.goals===1?'':'S'),gx+72,y-6);gx+=158}
+    if(v.assists){rr(x,gx,y-29,165,34,8,'#54232a',null);x.fillStyle='#ff9299';x.font='900 19px Arial';x.textAlign='center';x.fillText('✦  '+v.assists+' ASSIST'+(v.assists===1?'':'S'),gx+82,y-6)}
   });
   if(ownGoals){x.textAlign='left';x.fillStyle='#ff8d94';x.font='800 23px Arial';x.fillText('OPPOSITION OWN GOALS  /  '+ownGoals,112,1190)}
   // Player of the Match feature card.
-  rr(x,72,1260,936,174,25,'#e8bd58',null);
-  x.fillStyle='#10131a';x.textAlign='left';x.font='900 26px Arial';x.fillText('★  PLAYER OF THE MATCH',112,1320);
-  x.fillStyle='#10131a';x.font='1000 58px Arial';x.fillText(fit(String(pname(m.potm)||'').toUpperCase(),820,'1000 58px Arial'),112,1395);
+  rr(x,72,1260,936,174,25,'#e43d48',null);
+  x.fillStyle='#101014';x.textAlign='left';x.font='900 26px Arial';x.fillText('★  PLAYER OF THE MATCH',112,1320);
+  x.fillStyle='#101014';x.font='1000 58px Arial';x.fillText(fit(String(pname(m.potm)||'').toUpperCase(),820,'1000 58px Arial'),112,1395);
   // Club badge is composited into the graphic after the layout is complete.
   const badge=new Image();
   badge.onload=()=>{
     x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=18;
     x.beginPath();x.arc(170,170,112,0,Math.PI*2);x.clip();x.drawImage(badge,58,58,224,224);x.restore();
-    x.save();x.strokeStyle='#e8bd58';x.lineWidth=7;x.beginPath();x.arc(170,170,114,0,Math.PI*2);x.stroke();x.restore();
+    x.save();x.strokeStyle='#e43d48';x.lineWidth=7;x.beginPath();x.arc(170,170,114,0,Math.PI*2);x.stroke();x.restore();
   };
   badge.onerror=()=>{};
   badge.src='santos-badge.jpg';

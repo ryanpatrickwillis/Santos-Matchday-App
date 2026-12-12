@@ -8,9 +8,9 @@
 <title>Santos Matchday</title>
 <style>
 :root{
- --bg:#08090c;--panel:#15171d;--panel2:#20232b;--gold:#e8bd58;--gold2:#ffdc7a;
- --green:#168d73;--red:#c83b43;--white:#fff;--muted:#aeb5c1;--line:#343946;
- --cyan:#54d7e8;--ink:#090a0e;
+ --bg:#08090c;--panel:#15151a;--panel2:#222228;--gold:#e43d48;--gold2:#ff737b;
+ --green:#a92531;--red:#d43b46;--white:#fff;--muted:#aeb5c1;--line:#38383f;
+ --ink:#090a0e;
  color-scheme:dark
 }
 *{box-sizing:border-box}
@@ -18,7 +18,7 @@ html{background:var(--bg);scroll-behavior:smooth}
 body{
  margin:0;color:var(--white);max-width:600px;margin-inline:auto;
  background:
-  radial-gradient(ellipse at 50% -14%,rgba(232,189,88,.13),transparent 42%),
+  radial-gradient(ellipse at 50% -14%,rgba(228,61,72,.13),transparent 42%),
   repeating-linear-gradient(132deg,rgba(255,255,255,.014) 0 2px,transparent 2px 34px),
   var(--bg);
  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -33,9 +33,9 @@ button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highli
 }
 .header:after{
  content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;
- background:linear-gradient(90deg,var(--gold) 0 27%,var(--cyan) 27% 29%,transparent 29% 34%,var(--gold) 34% 67%,transparent 67% 72%,var(--cyan) 72% 74%,var(--gold) 74%)
+ background:linear-gradient(90deg,var(--gold) 0 28%,#ff737b 28% 30%,transparent 30% 34%,var(--gold) 34% 68%,transparent 68% 72%,#ff737b 72% 74%,var(--gold) 74%)
 }
-.logo{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(232,189,88,.15)}
+.logo{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(228,61,72,.15)}
 .club{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:950}
 .brand{font-size:27px;font-weight:1000;letter-spacing:1.6px;line-height:1.08}
 .subbrand{font-size:10px;color:#c2c8d2;letter-spacing:2.2px;font-weight:800;margin-top:5px}
@@ -48,7 +48,7 @@ button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highli
  border:0;background:none;padding:14px 3px;color:#9299a7;font-size:12px;
  font-weight:950;letter-spacing:.8px;border-bottom:3px solid transparent
 }
-.nav button.active{color:#fff;border-color:var(--gold);text-shadow:0 0 15px rgba(232,189,88,.3)}
+.nav button.active{color:#fff;border-color:var(--gold);text-shadow:0 0 15px rgba(228,61,72,.3)}
 .panel{
  position:relative;overflow:hidden;
  background:linear-gradient(135deg,rgba(255,255,255,.045),transparent 48%),var(--panel);
@@ -63,7 +63,7 @@ button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highli
  width:100%;background:#20232b;border:1px solid #3d4350;border-radius:11px;
  padding:14px;color:#fff;min-height:50px;margin:5px 0 12px;outline:none
 }
-.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,189,88,.15)}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(228,61,72,.15)}
 .fixture-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:10px;align-items:end;margin:2px 0 8px}
 .fixture-fields>div{min-width:0}
 .compact-field{height:44px;min-height:44px;padding:6px 7px;margin:5px 0 8px;font-size:13px;width:100%;max-width:100%;min-width:0;display:block;appearance:none;-webkit-appearance:none}
@@ -75,27 +75,27 @@ button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highli
 }
 .btn:active,.player:active{transform:scale(.975);filter:brightness(1.12)}
 .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
-.primary{background:linear-gradient(135deg,#f2cb70,#d5a53e);color:#11131a;border:1px solid #ffe29a;box-shadow:0 5px 17px rgba(232,189,88,.2)}
-.green{background:linear-gradient(135deg,#1ba88c,#08715f);color:#fff;border:1px solid #3bd4b6}
-.red{background:linear-gradient(135deg,#d74a50,#982b36);color:#fff;border:1px solid #ff7c80}
+.primary{background:linear-gradient(135deg,#f04b55,#b8202d);color:#fff;border:1px solid #ff7b83;box-shadow:0 5px 17px rgba(228,61,72,.24)}
+.green{background:linear-gradient(135deg,#c73541,#821d28);color:#fff;border:1px solid #f0646c}
+.red{background:linear-gradient(135deg,#d43b46,#8d1f2a);color:#fff;border:1px solid #ff737b}
 .full{width:100%}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.score-ctas{gap:14px;margin:14px 0 14px}
 .players{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .player{
  background:linear-gradient(145deg,#292e38,#1c2028);border:1px solid #414755;
  border-radius:11px;padding:14px 6px;min-height:56px;font-weight:900;font-size:14px
 }
-.player.on{background:linear-gradient(145deg,#147e69,#075344);border-color:#32c6a6;box-shadow:0 0 0 1px rgba(50,198,166,.15)}
-.player.sel{outline:2px solid var(--gold);border-color:var(--gold);background:#3a3324}
+.player.on{background:linear-gradient(145deg,#b92e3a,#711923);border-color:#ed5861;box-shadow:0 0 0 1px rgba(228,61,72,.18)}
+.player.sel{outline:2px solid var(--gold);border-color:var(--gold);background:#3a2025}
 .scoreboard{
  position:relative;overflow:hidden;text-align:center;padding:18px 16px;
- border:1px solid #7a6335;border-top:3px solid var(--gold);border-radius:17px;
+ border:1px solid #633038;border-top:3px solid var(--gold);border-radius:17px;
  background:
   repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 2px,transparent 2px 29px),
-  radial-gradient(ellipse at 50% 0,rgba(232,189,88,.16),transparent 65%),#0e1118;
+  radial-gradient(ellipse at 50% 0,rgba(228,61,72,.16),transparent 65%),#0e1118;
  box-shadow:0 12px 30px rgba(0,0,0,.32)
 }
-.scoreboard:after{content:"";position:absolute;right:-35px;top:20px;width:125px;height:5px;background:var(--cyan);transform:rotate(-42deg);opacity:.8}
 .score{font-size:58px;font-weight:1000;line-height:1.1;letter-spacing:-2px;text-shadow:0 4px 18px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
 .clock{font-size:43px;font-weight:1000;letter-spacing:3px;margin:9px 0;font-variant-numeric:tabular-nums}
 .goldtext{color:var(--gold)}
@@ -144,7 +144,7 @@ button{touch-action:manipulation;cursor:pointer;color:inherit;-webkit-tap-highli
 <div id="clock" class="clock">00:00</div><div class="tiny">MATCH ELAPSED / 40:00</div>
 <div class="twocol" style="margin-top:18px"><button id="clock-btn" class="btn primary">▶ START CLOCK</button><button id="end-period" class="btn red">END PERIOD</button></div><button id="next-period" class="btn full hidden" style="margin-top:9px">NEXT PERIOD →</button>
 </div>
-<div class="twocol"><button id="goal-for" class="btn green">⚽ SANTOS GOAL +</button><button id="goal-against" class="btn red">OPPOSITION GOAL +</button></div>
+<div class="twocol score-ctas"><button id="goal-for" class="btn green">⚽ SANTOS GOAL +</button><button id="goal-against" class="btn red">OPPOSITION GOAL +</button></div>
 <div class="panel" style="margin-top:14px"><div class="row"><div class="title">ON THE PITCH</div><span class="pill">5 / 5</span></div><div id="on-pitch" class="players"></div><div class="twocol" style="margin-top:14px"><button id="subs" class="btn">↔ SUBSTITUTIONS</button><span class="pill" style="display:flex;align-items:center;justify-content:center">LIVE PLAYING TIME ↓</span></div></div>
 <div class="panel"><div class="title">PLAYER PLAYING TIME</div><div id="live-playing-time"></div></div>
 <div class="panel"><div class="row"><div class="title">MATCH EVENTS</div><button id="undo" class="tiny">UNDO LAST</button></div><div id="events" class="muted tiny">No events yet.</div></div>
