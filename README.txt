@@ -30,3 +30,19 @@ FEATURE ADDITION
 LAYOUT FIXES
 - Matchday graphic team labels are constrained to their own score-panel columns to prevent border overlap.
 - Removed the duplicate centred opposition label from the live scoreboard; opponent name remains above the opposition score only.
+
+
+VERSION 16 – CONTRIBUTOR GRAPHIC FIX
+- Final match graphic now includes every player recorded as a scorer or assister. It no longer truncates the list at five contributors.
+- The contributions panel and canvas height expand to fit the full list, and the Player of the Match card moves below it.
+- Existing match history, event recording, squad data, double substitutions, and clock behaviour are unchanged.
+
+
+VERSION 17 – SAVED MATCH GRAPHICS
+- Completed match graphics are stored in each local match-history record as a compressed JPEG data URL.
+- History shows a saved graphic preview and a REBUILD GRAPHIC action.
+- Rebuild regenerates the image from stored match events, score, opposition, POTM and player-name snapshot, then replaces the saved history image.
+- Match records snapshot player names so historic contributions remain correctly labelled if the squad is edited later.
+- The graphic waits for the club badge to load before it is saved.
+- Existing history deletion, CSV export, match controls and design remain in place.
+- Match data and saved images remain local to this browser/device.
