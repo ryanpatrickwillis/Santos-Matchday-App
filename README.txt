@@ -71,3 +71,6 @@ VERSION 20
 
 VERSION 21
 - Removed the shield from the Player of the Match card. Cache bumped to santos-matchday-v21.
+
+VERSION 22
+- Updating Santos no longer clears the offline cache of other apps on the same web address. Cache bumped to santos-matchday-v22.

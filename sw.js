@@ -1,4 +1,4 @@
-const CACHE='santos-matchday-v21';
+const CACHE='santos-matchday-v22';
 const FILES=['./','./index.html','./app.js','./manifest.webmanifest','./santos-badge.jpg','./anton.ttf','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
@@ -7,7 +7,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));
+    await Promise.all(keys.filter(key=>key.startsWith('santos-matchday-')&&key!==CACHE).map(key=>caches.delete(key)));
     await self.clients.claim();
   })());
 });
