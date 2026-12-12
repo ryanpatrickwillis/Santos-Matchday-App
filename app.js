@@ -107,9 +107,11 @@ function drawPoster(){
   });
   const entries=[...stats.values()].sort((a,b)=>b.goals-a.goals||b.assists-a.assists||a.name.localeCompare(b.name));
   const ownGoals=goals.filter(e=>e.ownGoal).length;
-  const W=1080,contribY=755,rowGap=65,rowCount=Math.max(entries.length,1);
-  const contribH=Math.max(470,145+rowCount*rowGap+(ownGoals?42:0));
-  const potmY=contribY+contribH+35,potmH=174,H=potmY+potmH+66;
+  // Unified result -> POTM -> contributions layout. Contribution panel grows
+  // with the full scorer/assister list and own-goal summary.
+  const W=1080,potmY=735,potmH=160,contribY=potmY+potmH+30,rowGap=65,rowCount=Math.max(entries.length,1);
+  const contribH=Math.max(250,145+rowCount*rowGap+(ownGoals?42:0));
+  const H=contribY+contribH+66;
   const c=$('poster'),x=c.getContext('2d');
   c.width=W;c.height=H;
   const rr=(ctx,x0,y0,w,h,r,fill,stroke)=>{
@@ -145,14 +147,18 @@ function drawPoster(){
   rr(x,72,350,936,365,28,'rgba(9,12,18,.96)','#84313a');
   x.fillStyle='#e43d48';x.fillRect(72,350,936,9);
   x.textAlign='center';x.fillStyle='#fff';
-  const santosLabel=fit('MICKLEOVER FC SANTOS',390,'900 40px Arial');
-  x.font='900 40px Arial';x.fillText(santosLabel,300,455,390);
+  const santosLabel='SANTOS';
+  x.font='900 44px Arial';x.fillText(santosLabel,300,455,390);
   x.fillStyle='#b9b9c2';
   const opponentLabel=fit('VS  '+String(m.opponent||'OPPOSITION').toUpperCase(),390,'800 26px Arial');
   x.font='800 26px Arial';x.fillText(opponentLabel,780,455,390);
-  x.fillStyle='#e43d48';x.font='1000 190px Arial';x.fillText(String(m.score)+'  :  '+String(m.against),540,635);
+  x.fillStyle='#e43d48';x.font='1000 190px Arial';x.fillText(String(m.score)+'  -  '+String(m.against),540,635);
   rr(x,300,665,480,30,15,'#222a36',null);
   rr(x,300,665,Math.max(24,480*(Number(m.score)>=Number(m.against)?0.72:0.28)),30,15,'#ff737b',null);
+  // Prominent Player of the Match card sits immediately below the score.
+  rr(x,72,potmY,936,potmH,25,'#e43d48',null);
+  x.fillStyle='#101014';x.textAlign='left';x.font='900 25px Arial';x.fillText('🏆  PLAYER OF THE MATCH',112,potmY+55);
+  x.fillStyle='#101014';x.font='1000 62px Arial';x.fillText(fit(String(pname(m.potm)||'').toUpperCase(),820,'1000 62px Arial'),112,potmY+128);
   // Dynamic contributions panel: every scorer and assister is rendered; no fixed five-player cap.
   rr(x,72,contribY,936,contribH,26,'rgba(12,15,22,.95)','#46505e');
   x.textAlign='left';x.fillStyle='#ff737b';x.font='900 28px Arial';x.fillText('PLAYER CONTRIBUTIONS',112,contribY+60);
@@ -168,10 +174,6 @@ function drawPoster(){
     if(v.assists){rr(x,gx,y-29,165,34,8,'#54232a',null);x.fillStyle='#ff9299';x.font='900 19px Arial';x.textAlign='center';x.fillText('✦  '+v.assists+' ASSIST'+(v.assists===1?'':'S'),gx+82,y-6)}
   });
   if(ownGoals){x.textAlign='left';x.fillStyle='#ff8d94';x.font='800 23px Arial';x.fillText('OPPOSITION OWN GOALS  /  '+ownGoals,112,contribY+contribH-24)}
-  // Player of the Match card follows the full contribution list.
-  rr(x,72,potmY,936,potmH,25,'#e43d48',null);
-  x.fillStyle='#101014';x.textAlign='left';x.font='900 26px Arial';x.fillText('★  PLAYER OF THE MATCH',112,potmY+60);
-  x.fillStyle='#101014';x.font='1000 58px Arial';x.fillText(fit(String(pname(m.potm)||'').toUpperCase(),820,'1000 58px Arial'),112,potmY+135);
   // Club badge is composited into the graphic after the layout is complete.
   return new Promise(resolve=>{
     const badge=new Image();

@@ -46,3 +46,12 @@ VERSION 17 – SAVED MATCH GRAPHICS
 - The graphic waits for the club badge to load before it is saved.
 - Existing history deletion, CSV export, match controls and design remain in place.
 - Match data and saved images remain local to this browser/device.
+
+
+VERSION 18 – MATCH GRAPHIC LAYOUT UPDATE
+- Full-time graphic score separator changed to a hyphen.
+- Home team label simplified to SANTOS.
+- Player of the Match card moved directly below the score section, before player contributions.
+- Player contributions remain dynamically sized for every scorer and assister, including own-goal summary.
+- Saved match-history graphics and rebuild-from-history functionality retained.
+- Existing match controls, substitutions, squad, clock, history deletion and CSV export retained.
