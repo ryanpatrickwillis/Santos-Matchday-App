@@ -74,3 +74,9 @@ VERSION 21
 
 VERSION 22
 - Updating Santos no longer clears the offline cache of other apps on the same web address. Cache bumped to santos-matchday-v22.
+
+VERSION 23
+- The live match is saved continuously and restored after a crash or restart. New DISCARD MATCH button.
+- Own goals are no longer listed on the match graphic (they still count in the score).
+- Rebuild Graphic is blocked while a match is in progress.
+- Cache bumped to santos-matchday-v23.
