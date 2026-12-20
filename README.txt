@@ -80,3 +80,9 @@ VERSION 23
 - Own goals are no longer listed on the match graphic (they still count in the score).
 - Rebuild Graphic is blocked while a match is in progress.
 - Cache bumped to santos-matchday-v23.
+
+
+VERSION 24 – GOAL EDITING AND NO PLAYER OF THE MATCH
+- Goal scorer stays highlighted on the assist step and can be changed before the assist is chosen.
+- Player of the Match list now has a 'No Player of the Match' option. The graphic then leaves out the gold card and moves the contributions up; History and CSV show 'None awarded'.
+- Cache bumped to santos-matchday-v24.
